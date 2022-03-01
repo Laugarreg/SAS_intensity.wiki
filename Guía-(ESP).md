@@ -8,16 +8,14 @@ Descripción del proceso de creación y análisis de sistemas de CNT que present
 ## Índice
 * [Construcción de los sistemas](#construcción-de-los-sistemas)
   * [Cadena prole](#cadena-prole)
-1. [Construcción de los sistemas](#id-section1)
-	1.1. [Cadena prole](#id-section1-1)
-	1.2. [Cadenas homogéneas](#id-section1-2)
-	1.3. [Ordenador](#id-section1-3)
-	1.4. [Configuración de equilibrio](#id-section1-4)
-	1.5. [TakeConf](#id-section1-5)
-2. [Post-procesado y análisis](#id-section2)
-	2.1. [Maquillador](#id-section2-1)
-	2.2. [Función de correlación de pares e intensidad de scattering ](#id-section2-2)
-	2.3. [Radio externo y radio de giro ](#id-section2-3)
+  * [Cadenas homogéneas](#cadenas-homogéneas)
+  * [Ordenador](#ordenador)
+  * [Configuración de equilibrio](#configuración-de-equilibrio)
+  * [TakeConf](#takeconf)
+* [Post-procesado y análisis](#post-procesado-y-análisis)
+  * [Maquillador](#maquillador)
+  * [Función de correlación de pares e intensidad de scattering](#función-de-correlación-de-pares-e-intensidad-de-scattering)
+  * [Radio externo y radio de giro](#radio-externo-y-radio-de-giro)
 
 <div id='id-section1'/>
 
