@@ -1,4 +1,4 @@
-# Agregados de CNT #
+Guía en español (versión html):
 
 Descripción del proceso de creación y análisis de sistemas de CNT que presentan distintos grados de agregación en el interior de un medio homogéneo.
 
