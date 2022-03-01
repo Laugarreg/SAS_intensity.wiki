@@ -14,7 +14,7 @@ Codes for the creation and analysis of nanostructured systems using small-angle 
 | `R_ext_giro.f90`             |                  | Fortran90             |
 
 
-### About us
+## About us
 These codes have been developed as part of research for the development of advanced ceramics.
 
 Group website: [Grupo FQM 393: PROPIEDADES MECÁNICAS, PROCESADO Y MODELIZACIÓN DE CERÁMICAS AVANZADAS, Universidad de Sevilla](https://grupo.us.es/fqm393/)
