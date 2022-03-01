@@ -1,6 +1,6 @@
 Codes (*Fortran* and *Bash*) for the creation and analysis of nanostructured systems using small-angle scattering (SAS) techniques. They have been developed as part of research for the development of advanced ceramics.
 
-### Code table
+## Code table
 
 | Code file                    | Input file       | Programming language  | 
 |------------------------------|------------------|-----------------------|
