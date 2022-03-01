@@ -1,5 +1,3 @@
-Guía en español (versión html):
-
 Descripción del proceso de creación y análisis de sistemas de CNT que presentan distintos grados de agregación en el interior de un medio homogéneo.
 
 
@@ -8,6 +6,8 @@ Descripción del proceso de creación y análisis de sistemas de CNT que present
 
 
 ## Índice
+* [Construcción de los sistemas](#construcción-de-los-sistemas)
+
 1. [Construcción de los sistemas](#id-section1)
 	1.1. [Cadena prole](#id-section1-1)
 	1.2. [Cadenas homogéneas](#id-section1-2)
