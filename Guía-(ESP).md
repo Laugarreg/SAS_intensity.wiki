@@ -182,7 +182,7 @@ El código genera los ficheros:
 <div id='id-section2-3'/>
 
 ### Radio externo y radio de giro ###
-El algoritmo <code>R_ext_giro.f90</code> calcula el radio externo y el radio de giro de los aglomerados de cadenas obtenidos tras el proceso de agregación llevado a cabo por el algoritmo [Ordenador](#id-section1-3). El código lee como input los datos almacenados en el fichero <code>Centros.dat</code> generado (*ver*  [Ordenador](#id-section1-3)). Además, pide que se introduzca por teclado el nombre del fichero (incluyendo la extensión) que contiene la configuración final cen formato *OVITO*. 
+El algoritmo <code>R_ext_giro.f90</code> calcula el radio externo y el radio de giro de los aglomerados de cadenas obtenidos tras el proceso de agregación llevado a cabo por el algoritmo [Ordenador](#ordenador). El código lee como input los datos almacenados en el fichero <code>Centros.dat</code> generado (*ver*  [Ordenador](#ordenador)). Además, pide que se introduzca por teclado el nombre del fichero (incluyendo la extensión) que contiene la configuración final cen formato *OVITO*. 
 ``` 
 Dame el nombre del archivo (formato ovito):
 >> Conf_n.dat
