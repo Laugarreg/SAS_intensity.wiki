@@ -12,12 +12,12 @@ Description of the creation process and analysis of CNT systems that present dif
   * [Prole chain](#prole-chain)
   * [Homogeneous chains](#homogeneous-chains)
   * [Arrangement (Ordenador)](#arrangement-ordenador)
-  * [Equilibrium state](#configuración-de-equilibrio)
+  * [Equilibrium state](#equilibrium-state)
   * [TakeConf](#takeconf)
-* [Post-processing and analysis](#post-procesado-y-análisis)
-  * [Make up (Maquillador)](#maquillador)
-  * [Pair correlation function and scattering intensity](#función-de-correlación-de-pares-e-intensidad-de-scattering)
-  * [External radius and radius of gyration](#radio-externo-y-radio-de-giro)
+* [Post-processing and analysis](#post-processing-and-analysis)
+  * [Make up (Maquillador)](#make-up-maquillador)
+  * [Pair correlation function and scattering intensity](#pair-correlation-function-and-scattering-intensity)
+  * [External radius and radius of gyration](#external-radius-and-radius-of-gyration)
 
 <div id='id-section1'/>
 
@@ -100,7 +100,7 @@ Al terminar el proceso de agregación se generan los ficheros:
 
 <div id='id-section1-4'/>
 
-### Configuración de equilibrio ###
+### Equilibrium state ###
 El algoritmo <code>Nstep_Max.f95</code>  toma como entrada el fichero <code>Energia.dat</code> para calcular la iteración de Monte Carlo en la que se alcanza la configuración de equilibrio. Esta se define como la configuración en la que la energía varía menos de un 1% respecto a la configuración anterior. El resultado se almacena en el fichero <code> EnergiaNstepmax.dat</code>.
 
 Dado que la configuración del sistema a lo largo del proceso de agregación se almacena cada **NPelicula** iteraciones, se elige como configuración de máxima agregación aquella que aparece en el fichero **Peli.dat** y que es superior a la iteración definida en <code> EnergiaNstepmax.dat</code>.
@@ -138,10 +138,10 @@ La configuración aislada se almacena en el fichero <code>Conf_n.dat</code>, don
 
 <div id='id-section2'/>
 
-## Post-procesado y análisis ##
+## Post-processing and analysis ##
 <div id='id-section2-1'/>
 
-### Maquillador ###
+### Make up (Maquillador) ###
 El algoritmo <code>Maquillador2021Cadenas.f95</code> elimina las partículas que han quedado solapando en el proceso de agregación de una configuración. Al ejecutar el código, pide que se introduzca por teclado el nombre del fichero  (incluyendo la extensión) que contiene la configuración a maquillar, que se encuentra almacenado en formato *OVITO*. 
 ``` 
 Dame el nombre del archivo (formato ovito):
@@ -152,7 +152,7 @@ Al finalizar, se muestra por pantalla el número de esferas antes y después del
 
 <div id='id-section2-2'/>
 
-### Función de correlación de pares e intensidad de scattering ###
+### Pair correlation function and scattering intensity ###
 El algoritmo <code>grIq.f90</code> calcula la función de correlación de pares y la curva de intesidad de scattering de una configuración de esferas a partir de sus coordenadas. Para ello, utiliza como entrada los parámetros:
 
 - **Nombre_fichero.dat**: Nombre del fichero que contiene la configuración, en formato *OVITO*.
@@ -183,7 +183,7 @@ El código genera los ficheros:
 
 <div id='id-section2-3'/>
 
-### Radio externo y radio de giro ###
+### External radius and radius of gyration ###
 El algoritmo <code>R_ext_giro.f90</code> calcula el radio externo y el radio de giro de los aglomerados de cadenas obtenidos tras el proceso de agregación llevado a cabo por el algoritmo [Ordenador](#ordenador). El código lee como input los datos almacenados en el fichero <code>Centros.dat</code> generado (*ver*  [Ordenador](#ordenador)). Además, pide que se introduzca por teclado el nombre del fichero (incluyendo la extensión) que contiene la configuración final cen formato *OVITO*. 
 ``` 
 Dame el nombre del archivo (formato ovito):
