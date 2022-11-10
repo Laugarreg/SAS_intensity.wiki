@@ -11,7 +11,7 @@ Description of the creation process and analysis of CNT systems that present dif
 * [Systems construction](#systems-construction)
   * [Prole chain](#prole-chain)
   * [Homogeneous chains](#homogeneous-chains)
-  * [Arrangement (Ordenador)](#arrangement-(ordenador))
+  * [Arrangement (Ordenador)](#arrangement-ordenador)
   * [Equilibrium state](#configuración-de-equilibrio)
   * [TakeConf](#takeconf)
 * [Post-processing and analysis](#post-procesado-y-análisis)
