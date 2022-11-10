@@ -1,7 +1,7 @@
 Descripción del proceso de creación y análisis de sistemas de CNT que presentan distintos grados de agregación en el interior de un medio homogéneo.
 
 
-![Sistemas de cadenas con distintos grados de dispersión generados mediante esta metodología ](https://i.ibb.co/F56rJ5F/figura-markdown.png)
+![Sistemas de cadenas con distintos grados de dispersión generados mediante esta metodología ](https://github.com/Laugarreg/SAS_intensity/blob/main/How%20to%20use/figura_markdown.png)
 
 
 
