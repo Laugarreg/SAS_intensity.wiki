@@ -55,9 +55,9 @@ The code <code>CadenasHomogeneas_v3.f90</code> generates a random and uniform di
 
 These parameters are automatically read from the <code>Parametros.inp</code> file when executing the code. By default, they take the values:
 ```txt
-CadenaProle.dat		!Name of the file containing the model string (.dat) in OVITO format
-750.0d0			!Edge of the total box within which the CM of the chains are generated
-500			!Total number of chains in the system
+CadenaProle.dat		!Nombre del archivo que contiene la cadena modelo (.dat) formato OVITO
+750.0d0			!Arista de la caja total dentro de la cual se generan los CM de las cadenas
+500			!Numero de cadenas total del sistema
 ```
 
 The algorithm builds a cubic simulation box with edge **Lbox** and generates a total of **nCad** random points uniformly distributed inside it. These random points represent the position of the centers of mass of the chains that model the CNTs. Also, each chain is randomly rotated before being added to the system. When all the strings have been placed, the position of all the spheres in the system is readjusted by applying periodic boundary conditions (PBC).
@@ -67,16 +67,16 @@ The chain configuration is saved in *OVITO* format in the file <code>SistCadenas
 <div id='id-section1-3'/>
 
 ### Arrangement (Ordenador) ###
-El algoritmo <code>Ordenador_v0.97.f90</code> realiza un proceso de Monte Carlo en el que las cadenas se agregan progresivamente en torno a distintos centros de atracción para dar lugar a la formación de agregados. Los parámetros  de entrada son:
-- **Nombre_fichero.dat**: Nombre del fichero que contiene los datos de la configuración inicial del sistema. Este archivo debe contener las posiciones de las esferas en formato *OVITO*.
-- **NEsf_Cad**: Número de esferas que compone cada cadena.
-- **Ncentros**:  Número de centros atractores generados para formar los agregados de cadenas.
-- **Niter**: Número de iteraciones máximas para relajar el sistema.
-- **dr**: Tamaño del salto aleatorio que se desplazan las cadenas en cada iteración.
-- **r0**: Radio de las esferas.
-- **NPelicula**: Intervalo de iteraciones para grabar la configuración del sistema.
+The algorithm <code>Ordenador_v0.97.f90</code> performs a Monte Carlo process in which the chains progressively aggregate around different centers of attraction to give rise to the formation of aggregates. The input parameters are:
+- **Filename.dat**: Name of the file that contains the initial system configuration data. This file must contain the positions of the spheres in *OVITO* format.
+- **NEsf_Cad**: Number of spheres that make up each chain.
+- **Ncentros**:  Number of attracting centers generated to form the chain aggregates.
+- **Niter**: Maximum number of iterations to relax the system.
+- **dr**: Size of the random step that the strings move in each iteration.
+- **r0**: Radius of the spheres.
+- **NPelicula**: Iteration interval to save the system configuration.
 
-Estos parámetros se leen automáticamente del fichero <code>ordenador.in</code> al ejecutar el código. Por defecto, toman los valores:
+These parameters are automatically read from the file <code>ordenador.in</code> when the code is executed. By default, they take the values:
 ```txt
 SistCadenasHomogeneas_v3.dat	!Fichero con la configuración inicial de las cadenas
 20				!Numero de esferas en cada cadena
