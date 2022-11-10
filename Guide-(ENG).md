@@ -1,5 +1,3 @@
-*Under construction...*
-
 Description of the creation process and analysis of CNT systems that present different degrees of aggregation inside a homogeneous medium.
 
 
