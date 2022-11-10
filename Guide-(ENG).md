@@ -142,27 +142,27 @@ The isolated configuration is stored in the file <code>Conf_n.dat</code>, where 
 <div id='id-section2-1'/>
 
 ### Make up (Maquillador) ###
-El algoritmo <code>Maquillador2021Cadenas.f95</code> elimina las partículas que han quedado solapando en el proceso de agregación de una configuración. Al ejecutar el código, pide que se introduzca por teclado el nombre del fichero  (incluyendo la extensión) que contiene la configuración a maquillar, que se encuentra almacenado en formato *OVITO*. 
+The algorithm <code>Maquillador2021Cadenas.f95</code> deletes the particles that have been overlapping in the process of aggregation of a configuration. When executing the code, the console asks you to enter by keyboard the name of the file (including the extension) that contains the configuration to make up, which is stored in *OVITO* format.
 ``` 
 Dame el nombre del archivo (formato ovito):
 >> Conf_n.dat
 ```
 
-Al finalizar, se muestra por pantalla el número de esferas antes y después del proceso de maquillado. La nueva configuración se almacena en el fichero <code>Maquillado.dat</code>.
+At the end, the number of spheres before and after the make-up process is shown on the screen. The new configuration is stored in the file <code>Maquillado.dat</code>.
 
 <div id='id-section2-2'/>
 
 ### Pair correlation function and scattering intensity ###
-El algoritmo <code>grIq.f90</code> calcula la función de correlación de pares y la curva de intesidad de scattering de una configuración de esferas a partir de sus coordenadas. Para ello, utiliza como entrada los parámetros:
+The algorithm <code>grIq.f90</code> computes the pair correlation function and scattering intensity curve of a sphere configuration from its coordinates. To do this, it uses the parameters as input:
 
-- **Nombre_fichero.dat**: Nombre del fichero que contiene la configuración, en formato *OVITO*.
-- **r0**: Radio de las esferas que forman el sistema.
-- **dr**: Intervalo *''infinitesimal''* para discretizar la variable radial en el cálculo de la función de correlación de pares.
-- **qmin**: Mínimo valor de *q* para el cálculo de la intensidad de scattering.
-- **qmax**: Máximo valor de *q* para el cálculo de la intensidad de scattering.
-- **dq**: Intervalo *''infinitesimal''* para discretizar la variable *q*.
+- **Nombre_fichero.dat**: Name of the file containing the configuration, in *OVITO* format.
+- **r0**: Radius of the spheres that form the system.
+- **dr**: *''Infinitesimal''* interval to discretize the radial variable in the computation of the pair correlation function.
+- **qmin**: Minimum value of *q* for the calculation of the scattering intensity.
+- **qmax**: Maximum value of *q* for the calculation of the scattering intensity.
+- **dq**: *''Infinitesimal''* interval to discretize the variable *q*.
 
-Estos se leen del fichero <code>grIq.in</code>, cuyo contenido por defecto es:
+These parameters are read from the file <code>grIq.in</code>, whose default content is:
 ```
 Conf_0_maq.dat		!Fichero de configuración
 0.5			!Radio esferas
@@ -172,25 +172,25 @@ Conf_0_maq.dat		!Fichero de configuración
 1e-4			!dq
 ```
 
-La función de correlación de pares se obtiene computando el número de parejas de partículas que se encuentran a cierta distancia *r*. Este valor se normaliza según el volumen de una corteza esférica de radio *r* y espesor *dr* y la densidad numérica. Posteriormente, la intensidad de scattering se calcula como el producto del factor de forma (en este caso, el de una esfera de radio **r0**) y el factor de estrucutra, realcionado con *g( r )* mediante una expresión intergal ([Hasmy et al., 1995](https://www.sciencedirect.com/science/article/pii/0022309395000461)).
+The pair correlation function is obtained by computing the number of pairs of particles that are within a certain distance *r*. This value is normalized according to the volume of a spherical shell of radius *r* and thickness *dr* and the number density. Subsequently, the scattering intensity is calculated as the product of the shape factor (in this case, that of a sphere of radius **r0**) and the structure factor, related to *g( r )* through an intergal expression ([Hasmy et al., 1995](https://www.sciencedirect.com/science/article/pii/0022309395000461)).
 
-El código genera los ficheros:
+The code generates the files:
 
-- **grIq.out**:  Contiene un registro de los parámetros introducidos como entrada y calculados durante la simulación.
-- **gr.dat**: Contiene los resultados de la función de correlación de pares. Por columnas: *r* y *g( r )*.
-- **Iq.dat**: Contiene los resultados de la curva de intensidad de scattering. Por columnas: vector de scattering, *q*, factor de forma, *P( q )*, factor de estructura, *S( q )*, e intensidad de scattering, *I( q )*.
+- **grIq.out**:  Contains a record of the parameters entered as input and calculated during the simulation.
+- **gr.dat**: Contains the results of the pairwise correlation function. By columns: *r* and *g( r )*.
+- **Iq.dat**: Contains the results of the scattering intensity curve. By columns: scattering vector, *q*, shape factor, *P( q )*, structure factor, *S( q )*, and scattering intensity, *I( q )*.
 
 
 <div id='id-section2-3'/>
 
 ### External radius and radius of gyration ###
-El algoritmo <code>R_ext_giro.f90</code> calcula el radio externo y el radio de giro de los aglomerados de cadenas obtenidos tras el proceso de agregación llevado a cabo por el algoritmo [Ordenador](#ordenador). El código lee como input los datos almacenados en el fichero <code>Centros.dat</code> generado (*ver*  [Ordenador](#ordenador)). Además, pide que se introduzca por teclado el nombre del fichero (incluyendo la extensión) que contiene la configuración final cen formato *OVITO*. 
+The algorithm <code>R_ext_giro.f90</code> calculates the external radius and the radius of gyration of the clusters of chains obtained after the aggregation process carried out by the algorithm [Arrangement (Ordenador)](#arrangement-ordenador). The code reads as input the data stored in the file <code>Centros.dat</code> generated (*see*  [Arrangement (Ordenador)](#arrangement-ordenador)). In addition, it asks that the name of the file (including the extension) containing the final configuration be entered by keyboard in *OVITO* format. 
 ``` 
 Dame el nombre del archivo (formato ovito):
 >> Conf_n.dat
 ```
 
-Como resultado se obtiene el radio externo y el radio de giro de cada agregado, así como el promedio de ambos valores. Todos estos valores se almacenan en el fichero <code>R_exterior_giro.dat</code>. Además, se genera el archivo <code>CM_ovillos.dat</code>, que contiene las coordenadas de los centros de masas de los agregados en formato *OVITO*; y el archivo <code>Reposicionamiento.dat</code>, que reescribe las coordenadas de todas las esferas del sistema eliminando la condición de condiciones de contorno periódicas, de forma que los agregados no aparezcan cortados. Este formato es útil para visualizar el sistema con mayor claridad.
+As a result, the external radius and the radius of gyration of each aggregate are obtained, as well as the average of both values. All these values are stored in the file <code>R_exterior_giro.dat</code>. In addition, the file <code>CM_ovillos.dat</code>, which contains the coordinates of the centers of mass of the aggregates in *OVITO* format; and the file <code>Reposicionamiento.dat</code>, which rewrites the coordinates of all the spheres of the system eliminating the condition of periodic boundary conditions, so that the aggregates do not appear cut off. This format is useful to visualize the system more clearly.
 
 
 
