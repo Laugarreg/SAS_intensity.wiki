@@ -3,7 +3,7 @@
 Description of the creation process and analysis of CNT systems that present different degrees of aggregation inside a homogeneous medium.
 
 
-![Sistemas de cadenas con distintos grados de dispersión generados mediante esta metodología ](https://i.ibb.co/F56rJ5F/figura-markdown.png)
+![Sistemas de cadenas con distintos grados de dispersión generados mediante esta metodología ](https://github.com/Laugarreg/SAS_intensity/blob/main/How%20to%20use/figura_markdown.png)
 
 
 
@@ -47,26 +47,26 @@ The results are stored in the file <code> CadenaProle.dat</code>.
 
 <div id='id-section1-2'/>
 
-### Cadenas homogéneas ###
-El código <code>CadenasHomogeneas_v3.f90</code> genera una distribución aleatoria y uniforme de cadenas en una caja de simulación cúbica. Los parámetros de entrada para generar el sistema son:
-- **Nombre_fichero.dat**: Nombre del fichero que contiene los datos de la cadena que se va a utilizar como modelo de los CNT. Este archivo debe contener las posiciones de las esferas en formato *OVITO*: a) la primera línea del archivo es un número entero que coincide con el número de esferas que forma la cadena; b) la segunda línea contiene una descripción breve del sistema (línea de comentarios); c) las siguientes líneas contienen (por filas) el índice de la esfera, las coordenadas *(x,y,z)* y el radio.
-- **Lcaja**: Tamaño de la arista de la caja de simulación cúbica.
-- **nCad**: Número de cadenas que se colocan en la caja de simulación.
+### Homogeneous chains ###
+The code <code>CadenasHomogeneas_v3.f90</code> generates a random and uniform distribution of strings in a cubic simulation box. The input parameters to generate the system are:
+- **Filename.dat**: Name of the file which contains the data of the chain that is going to be used as a model of the CNTs. This file must contain the positions of the spheres in format *OVITO*: a) the first line of the file is an integer that matches the number of spheres that make up the string; b) the second line contains a short description of the system (comment line); c) the following lines contain (by rows) the index of the sphere, the coordinates *(x,y,z)* and the radius.
+- **Lcaja**: Edge size of the cubic simulation box .
+- **nCad**: Number of chains that are placed in the simulation box.
 
-Estos parámetros se leen automáticamente del fichero <code>Parametros.inp</code> al ejecutar el código. Por defecto, toman los valores:
+These parameters are automatically read from the <code>Parametros.inp</code> file when executing the code. By default, they take the values:
 ```txt
-CadenaProle.dat		!Nombre del archivo que contiene la cadena modelo (.dat) formato OVITO
-750.0d0			!Arista de la caja total dentro de la cual se generan los CM de las cadenas
-500			!Numero de cadenas total del sistema
+CadenaProle.dat		!Name of the file containing the model string (.dat) in OVITO format
+750.0d0			!Edge of the total box within which the CM of the chains are generated
+500			!Total number of chains in the system
 ```
 
-El algoritmo construye una caja de simulación cúbica de arista **Lcaja** y genera un total de **nCad** puntos aleatorios distribuidos de manera uniforme en su interior. Estos puntos aleatorios representan la posición de los centros de masa de las cadenas que modelan los CNT. Además, cada cadena se gira aleatoriamente antes de añadirse al sistema. Cuando todas las cadenas se han colocado, se reajusta la posición de todas las esferas del sistema aplicando condiciones de contorno periódicas (PBC).
+The algorithm builds a cubic simulation box with edge **Lbox** and generates a total of **nCad** random points uniformly distributed inside it. These random points represent the position of the centers of mass of the chains that model the CNTs. Also, each chain is randomly rotated before being added to the system. When all the strings have been placed, the position of all the spheres in the system is readjusted by applying periodic boundary conditions (PBC).
 
-La configuración de las cadenas se guarda en formato *OVITO* en el fichero <code>SistCadenasHomogeneas_v3.dat</code>.
+The chain configuration is saved in *OVITO* format in the file <code>SistCadenasHomogeneas_v3.dat</code>.
 
 <div id='id-section1-3'/>
 
-### Ordenador ###
+### Arrangement (Ordenador) ###
 El algoritmo <code>Ordenador_v0.97.f90</code> realiza un proceso de Monte Carlo en el que las cadenas se agregan progresivamente en torno a distintos centros de atracción para dar lugar a la formación de agregados. Los parámetros  de entrada son:
 - **Nombre_fichero.dat**: Nombre del fichero que contiene los datos de la configuración inicial del sistema. Este archivo debe contener las posiciones de las esferas en formato *OVITO*.
 - **NEsf_Cad**: Número de esferas que compone cada cadena.
